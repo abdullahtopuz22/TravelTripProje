@@ -1,0 +1,17 @@
+﻿@using TravelTripProje.Models.Siniflar
+@model List<Blog>
+@foreach (var y in Model)
+{
+    <div class="right">
+        <div class="bot-left">
+            <img src="@y.BlogImage"
+                 style="width:276px; height:150px; object-fit:cover;" />
+        </div>
+        <div class="left-text">
+            <h4>@y.Baslik</h4>
+            <span class="doller">@y.Tarih.ToString("dd.MM.yyyy")</span>
+            <p>@y.Aciklama.Substring(0,50)</p>
+            <a href="/Blog/BlogDetay/@y.ID" class="read">Devamını Oku >></a>
+        </div>
+    </div>
+}

@@ -1,0 +1,52 @@
+﻿@model TravelTripProje.Models.Siniflar.BlogYorum
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+@* _TestLayout.cshtml içinde </head> öncesine bir kez ekleyin:
+    @RenderSection("Web2Styles", required: false)
+*@
+<link rel="stylesheet" href="~/web2/css/bootstrap.css" />
+<link rel="stylesheet" href="~/web2/css/style.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald:300,400,700&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900,300italic&amp;display=swap" />
+
+<!-- Template by W3layouts (https://w3layouts.com/), adapted for ASP.NET MVC.
+     License: https://creativecommons.org/licenses/by/3.0/ -->
+<div class="single">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 single-main">
+                <div class="single-grid">
+                    @foreach (var x in Model.Deger1)
+                    {
+                        <img src="@x.BlogImage" alt="" style="margin-bottom:20px" />
+                        <a href="/Blog/BlogDetay/@x.ID" style="margin-top:15px">@x.Baslik</a>
+                        <p>@x.Aciklama</p>
+                    }
+                </div>
+            </div>
+            <div class="col-md-4 side-content">
+                <div class="recent">
+                    <h3>Son Bloglar</h3>
+                    @foreach (var y in Model.Deger3)
+                    {
+                        <ul>
+                            <li><a href="/Blog/BlogDetay/@y.ID">@y.Baslik</a></li>
+                        </ul>
+                    }
+                </div>
+                <div class="comments">
+                    <h3>Son Yorumlar</h3>
+                    @foreach (var x in Model.Deger2)
+                    {
+                        <ul>
+                            <li><a href="#">@x.Yorum</a></li>
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

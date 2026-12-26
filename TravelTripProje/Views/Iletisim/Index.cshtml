@@ -1,0 +1,189 @@
+﻿@{
+    ViewBag.Title = "İletişim";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<style>
+    .iletisim-alani {
+        padding: 30px 0;
+    }
+
+        .iletisim-alani h3 {
+            color: #9b3155;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .iletisim-alani p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+    .iletisim-satir {
+        display: grid;
+        grid-template-columns: 1fr 1.8fr;
+        gap: 45px;
+    }
+
+    .iletisim-sol {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .iletisim-alani input,
+    .iletisim-alani textarea {
+        width: 100%;
+        padding: 14px;
+        background: #f1f1f1;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font-size: 15px;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+        outline: none;
+        transition: 0.3s;
+    }
+
+        .iletisim-alani input:focus,
+        .iletisim-alani textarea:focus {
+            border-color: #9b3155;
+            background: #fff;
+        }
+
+    .iletisim-alani textarea {
+        min-height: 184px;
+        resize: vertical;
+    }
+
+    .gonder-btn {
+        background: #9b3155;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+        .gonder-btn:hover {
+            background: #76213e;
+        }
+
+    .iletisim-bilgi {
+        margin-top: 45px;
+        margin-bottom: 30px;
+    }
+
+        .iletisim-bilgi h4 {
+            color: #9b3155;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .iletisim-bilgi p {
+            font-size: 15px;
+            line-height: 2;
+        }
+
+    .iletisim-harita {
+        width: 100%;
+        height: 320px;
+        border: none;
+        border-radius: 8px;
+    }
+
+    @@media (max-width: 768px) {
+        .iletisim-satir {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+    }
+</style>
+
+<div class="content">
+    <div class="wrap">
+        <div class="iletisim-alani">
+
+            <h3>İletişim Bilgileri</h3>
+
+            <p>
+                Görüş, öneri ve sorularınız için aşağıdaki iletişim
+                formunu doldurarak bize ulaşabilirsiniz.
+                Geri bildirimleriniz bizim için değerlidir.
+            </p>
+
+            @using (Html.BeginForm("Index", "Iletisim", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="iletisim-satir">
+
+                    <div class="iletisim-sol">
+
+                        <input type="text"
+                               name="AdSoyad"
+                               placeholder="Ad Soyad"
+                               required />
+
+                        <input type="email"
+                               name="Mail"
+                               placeholder="E-posta Adresiniz"
+                               required />
+
+                        <input type="text"
+                               name="Konu"
+                               placeholder="Konu"
+                               required />
+
+                    </div>
+
+                    <textarea name="Mesaj"
+                              placeholder="Mesajınızı buraya yazınız..."
+                              required></textarea>
+
+                </div>
+
+                <button type="submit" class="gonder-btn">
+                    Gönder
+                </button>
+            }
+
+            <div class="iletisim-satir iletisim-bilgi">
+
+                <div>
+                    <h4>Merkez Ofis</h4>
+
+                    <p>
+                        Gemlik, Bursa<br />
+                        Telefon: 0555 555 55 55<br />
+                        E-posta: info@traveltrip.example
+                    </p>
+
+                    <h4>Çalışma Saatleri</h4>
+
+                    <p>
+                        Pazartesi - Cuma: 09.00 - 18.00<br />
+                        Cumartesi: 09.00 - 13.00<br />
+                        Pazar: Kapalı
+                    </p>
+                </div>
+
+                <div>
+                    <iframe class="iletisim-harita"
+                            src="https://maps.google.com/maps?q=Gemlik,Bursa&amp;z=13&amp;output=embed"
+                            title="Gemlik Bursa Haritası"
+                            loading="lazy"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

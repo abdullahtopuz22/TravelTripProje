@@ -1,0 +1,76 @@
+﻿@using System.Linq
+@model TravelTripProje.Models.Siniflar.BlogYorum
+@{
+    ViewBag.Title = "Blog Detay";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<link href="@Url.Content("~/web2/css/bootstrap.css")" rel="stylesheet" />
+<link href="@Url.Content("~/web2/css/style.css")" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=Oswald:300,400,700%7CLato:300,400,700,900" rel="stylesheet" />
+<link href="@Url.Content("~/web2/css/BlogDetay.css?v=3")" rel="stylesheet" />
+
+<div id="travel-detail" class="blog-detay">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                @foreach (var x in Model.Deger1)
+                {
+                    <article>
+                        <img class="blog-resim" src="@x.BlogImage" alt="@x.Baslik" />
+                        <h2 class="blog-baslik">@x.Baslik</h2>
+                        <p class="blog-aciklama">@x.Aciklama</p>
+                        <div class="blog-yazar">
+                            Yazar: Abdullah Topuz | @Convert.ToDateTime(x.Tarih).ToString("dd.MM.yyyy")
+                        </div>
+                    </article>
+                }
+
+                <h3 class="yorum-baslik">Yorumlar</h3>
+                @if (Model.Deger2 != null && Model.Deger2.Any())
+                {
+                    foreach (var y in Model.Deger2)
+                    {
+                        <div class="yorum-kutu">
+                            <img width="50" height="50" src="@Url.Content("~/web2/images/avatar.png")" alt="" />
+                            <div>
+                                <strong>@y.KullaniciAd</strong>
+                                <p>@y.Yorum</p>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="yorum-bos">Henüz yorum yapılmamış. İlk yorumu siz yapın!</p>
+                }
+
+                @Html.Action("YorumYap", "Blog")
+            </div>
+
+            <aside class="col-md-4">
+                <section class="yan-kutu">
+                    <h3>Son Eklenen Bloglar</h3>
+                    @foreach (var x in ViewBag.SonBloglar)
+                    {
+                        <a class="son-blog" href="@Url.Action("BlogDetay", "Blog", new { id = x.ID })">
+                            <img width="75" height="55" src="@x.BlogImage" alt="" />
+                            <span>@x.Baslik</span>
+                        </a>
+                    }
+                </section>
+
+                <section class="yan-kutu">
+                    <h3>Son Yorumlar</h3>
+                    @foreach (var y in ViewBag.SonYorumlar)
+                    {
+                        <div class="son-yorum">
+                            <a href="@Url.Action("BlogDetay", "Blog", new { id = y.Blogid })">@y.KullaniciAd</a>
+                            <p>@y.Yorum</p>
+                        </div>
+                    }
+                </section>
+            </aside>
+        </div>
+    </div>
+</div>
